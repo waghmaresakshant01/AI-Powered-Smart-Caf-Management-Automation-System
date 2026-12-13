@@ -1,5 +1,8 @@
+node_modules/
 __pycache__/
 *.py[cod]
 .DS_Store
+.env
 data/brewsync.db
 data/*.db-journal
+data/mongo/

@@ -1,0 +1,27 @@
+{
+  "name": "BrewSync AI — Low Inventory Alert Workflow",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "brewsync-low-stock", "responseMode": "onReceived" },
+      "id": "low-stock-webhook",
+      "name": "Low Stock Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json.body || $input.first().json;\nconst items = payload.data?.items || [];\nreturn items.map(i => ({ json: { alert: `LOW STOCK: ${i.name} (${i.quantity}${i.unit} <= ${i.lowStockThreshold}${i.unit})` } }));"
+      },
+      "id": "format-low-stock",
+      "name": "Format Reorder Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 260]
+    }
+  ],
+  "connections": {
+    "Low Stock Webhook": { "main": [[{ "node": "Format Reorder Alert", "type": "main", "index": 0 }]] }
+  },
+  "active": false
+}

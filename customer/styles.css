@@ -541,6 +541,26 @@ a {
   font-size: 0.96rem;
 }
 
+.menu-search-wrap {
+  margin-top: 1.15rem;
+}
+
+.menu-search-input {
+  width: min(380px, 100%);
+  padding: 0.62rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 48, 39, 0.2);
+  background-color: var(--cream-card);
+  color: var(--espresso);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.menu-search-input:focus {
+  outline: 2px solid rgba(105, 118, 77, 0.35);
+  border-color: var(--olive);
+}
+
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -990,15 +1010,15 @@ a {
 
 .step-track {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.45rem;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
   margin-bottom: 1rem;
 }
 
 .step-track span {
-  padding: 0.35rem 0.4rem;
+  padding: 0.32rem 0.2rem;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 700;
   background-color: rgba(74, 48, 39, 0.08);
   color: var(--espresso-soft);

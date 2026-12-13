@@ -1,0 +1,27 @@
+{
+  "name": "BrewSync AI — Ready Order Notification Workflow",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "brewsync-order-ready", "responseMode": "onReceived" },
+      "id": "ready-order-webhook",
+      "name": "Order Ready Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json.body || $input.first().json;\nconst o = payload.data || {};\nreturn [{ json: { message: `Order #${o.token} for ${o.customer_name} is READY at the counter.` } }];"
+      },
+      "id": "format-ready-order",
+      "name": "Format Pickup Notice",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 260]
+    }
+  ],
+  "connections": {
+    "Order Ready Webhook": { "main": [[{ "node": "Format Pickup Notice", "type": "main", "index": 0 }]] }
+  },
+  "active": false
+}

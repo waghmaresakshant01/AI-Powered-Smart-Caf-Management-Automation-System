@@ -589,6 +589,74 @@ a {
   gap: 0.5rem;
 }
 
+.rag-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.rag-chip {
+  border: 1px solid var(--border);
+  background-color: var(--cream);
+  color: var(--forest);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rag-chip:hover {
+  background-color: var(--forest);
+  color: var(--cream);
+}
+
+.user-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background-color: rgba(105, 118, 77, 0.16);
+  color: var(--forest);
+}
+
+.auth-section {
+  padding: 2.5rem 0;
+}
+
+.auth-card {
+  max-width: 460px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.low-stock-row {
+  border-color: rgba(158, 42, 43, 0.35) !important;
+  background-color: rgba(158, 42, 43, 0.05) !important;
+}
+
+.approval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
 .rag-sources {
   display: flex;
   flex-wrap: wrap;

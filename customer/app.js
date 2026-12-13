@@ -5,9 +5,11 @@
 
 const state = {
   menu: [],
+  searchQuery: "",
   cart: {}, // { [itemId]: qty }
   activeOrderToken: null,
   pollTimer: null,
+  pendingRequestId: null,
 };
 
 const els = {
@@ -57,7 +59,20 @@ function updateQty(itemId, delta) {
 }
 
 function renderMenu() {
-  els.menuGrid.innerHTML = state.menu
+  const q = state.searchQuery.trim().toLowerCase();
+  const visibleItems = q
+    ? state.menu.filter(
+        (item) =>
+          item.name.toLowerCase().includes(q) || item.note.toLowerCase().includes(q)
+      )
+    : state.menu;
+
+  if (visibleItems.length === 0) {
+    els.menuGrid.innerHTML = `<p style="grid-column: 1 / -1; text-align:center; color: var(--espresso-soft);">No drinks match "${state.searchQuery}".</p>`;
+    return;
+  }
+
+  els.menuGrid.innerHTML = visibleItems
     .map((item) => {
       const qty = state.cart[item.id] || 0;
       const unavailable = !item.available;
@@ -161,20 +176,28 @@ function renderOrderTicket(order) {
   els.ticketStatus.textContent = order.status;
   els.ticketStatus.setAttribute("data-status", order.status);
 
-  const stepOrder = ["Pending", "Preparing", "Ready"];
-  const currentIdx = order.status === "Completed" ? 3 : stepOrder.indexOf(order.status);
+  const stepOrder = ["PLACED", "CONFIRMED", "SENT_TO_KITCHEN", "PREPARING", "READY"];
+  const normalized = order.status === "ACCEPTED" ? "SENT_TO_KITCHEN" : order.status;
+  const currentIdx =
+    normalized === "COMPLETED"
+      ? 5
+      : normalized === "CANCELLED"
+        ? -1
+        : stepOrder.indexOf(normalized);
   if (els.ticketStepTrack) {
     els.ticketStepTrack.querySelectorAll("span").forEach((pill, idx) => {
       pill.classList.remove("active", "done");
-      if (idx < currentIdx) pill.classList.add("done");
+      if (currentIdx >= 0 && idx < currentIdx) pill.classList.add("done");
       else if (idx === currentIdx) pill.classList.add("active");
     });
   }
 
-  if (order.status === "Ready") {
+  if (order.status === "READY") {
     els.ticketEta.textContent = "Your coffee is ready at the counter!";
-  } else if (order.status === "Completed") {
+  } else if (order.status === "COMPLETED") {
     els.ticketEta.textContent = "Picked up — thank you for visiting All That's Coffee.";
+  } else if (order.status === "CANCELLED") {
+    els.ticketEta.textContent = "This order was cancelled.";
   } else {
     els.ticketEta.textContent = `Estimated prep time: ~${order.estimated_minutes} mins`;
   }
@@ -200,7 +223,7 @@ function startOrderPolling(token) {
       if (!res.ok) return;
       const data = await res.json();
       renderOrderTicket(data.order);
-      if (data.order.status === "Completed") {
+      if (data.order.status === "COMPLETED" || data.order.status === "CANCELLED") {
         stopOrderPolling();
       }
     } catch {
@@ -231,6 +254,9 @@ async function handleCheckout(event) {
   els.formError.hidden = true;
   els.placeOrderBtn.disabled = true;
   els.placeOrderBtn.textContent = "Sending Order...";
+  if (!state.pendingRequestId) {
+    state.pendingRequestId = `req-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  }
 
   try {
     const res = await fetch("/api/orders", {
@@ -239,6 +265,9 @@ async function handleCheckout(event) {
       body: JSON.stringify({
         customer_name: customerName,
         service_type: els.serviceType.value,
+        payment_method: document.getElementById("paymentMethod").value,
+        special_instructions: document.getElementById("specialInstructions").value.trim(),
+        client_request_id: state.pendingRequestId,
         items: entries.map((item) => ({ id: item.id, qty: item.qty })),
       }),
     });
@@ -248,7 +277,9 @@ async function handleCheckout(event) {
     }
 
     state.cart = {};
+    state.pendingRequestId = null;
     state.activeOrderToken = data.order.token;
+    document.getElementById("specialInstructions").value = "";
     renderMenu();
     renderCartUI();
     renderOrderTicket(data.order);
@@ -321,6 +352,29 @@ async function init() {
   state.menu = data.items || [];
   renderMenu();
   renderCartUI();
+
+  const searchInput = document.getElementById("menuSearchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderMenu();
+    });
+  }
+
+  if (typeof io === "function") {
+    const socket = io();
+    socket.on("order:updated", (order) => {
+      if (state.activeOrderToken && order.token === state.activeOrderToken) {
+        renderOrderTicket(order);
+      }
+    });
+    socket.on("menu:updated", async () => {
+      const mRes = await fetch("/api/menu");
+      const mData = await mRes.json();
+      state.menu = mData.items || [];
+      renderMenu();
+    });
+  }
 
   els.menuGrid.addEventListener("click", handleQtyClicks);
   els.cartItemsList.addEventListener("click", handleQtyClicks);

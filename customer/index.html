@@ -110,6 +110,15 @@
           <p class="eyebrow">Signature Selection</p>
           <h2>The Six-Cup Menu</h2>
           <p class="section-sub">Small-batch cold brews and signature lattes, freshly crafted to order.</p>
+          <div class="menu-search-wrap">
+            <input
+              type="search"
+              id="menuSearchInput"
+              class="menu-search-input"
+              placeholder="Search drinks (e.g. cold brew, latte, frappe)..."
+              aria-label="Search menu items"
+            />
+          </div>
         </div>
 
         <div class="menu-grid" id="menuGrid" aria-live="polite">
@@ -156,6 +165,7 @@
       <div class="footer-links">
         <a href="#menu">Menu</a>
         <a href="/staff">Staff Console</a>
+        <a href="/kitchen">Kitchen Display</a>
       </div>
     </div>
   </footer>
@@ -197,6 +207,19 @@
           </select>
         </label>
 
+        <label class="field">
+          <span>Payment Preference</span>
+          <select id="paymentMethod">
+            <option value="UPI">UPI at Counter</option>
+            <option value="Cash">Cash at Counter</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Special Instructions (Optional)</span>
+          <input type="text" id="specialInstructions" placeholder="e.g. Less ice, extra hot" maxlength="120" />
+        </label>
+
         <div class="summary-line">
           <span>Total Payable</span>
           <strong id="drawerTotal">₹0</strong>
@@ -218,9 +241,11 @@
         <p class="ticket-meta" id="ticketMeta"></p>
 
         <div class="step-track" id="ticketStepTrack" aria-label="Order progress">
-          <span data-step="Pending">Received</span>
-          <span data-step="Preparing">Brewing</span>
-          <span data-step="Ready">Ready</span>
+          <span data-step="PLACED">Placed</span>
+          <span data-step="CONFIRMED">Confirmed</span>
+          <span data-step="SENT_TO_KITCHEN">Kitchen</span>
+          <span data-step="PREPARING">Brewing</span>
+          <span data-step="READY">Ready</span>
         </div>
 
         <div class="status-pill" id="ticketStatus">Pending</div>
@@ -235,6 +260,7 @@
     </div>
   </aside>
 
+  <script src="/socket.io/socket.io.js"></script>
   <script src="/customer/app.js"></script>
 </body>
 </html>

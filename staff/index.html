@@ -20,13 +20,41 @@
         <h1>BrewSync Staff Console</h1>
       </div>
       <div class="header-actions">
+        <span class="user-pill" id="staffUserPill" hidden></span>
+        <button type="button" class="btn btn-outline" id="logoutBtn" hidden>Logout</button>
         <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+        <a href="/kitchen" class="btn btn-outline">Kitchen View</a>
         <a href="/customer" class="btn btn-primary">Customer Site</a>
       </div>
     </div>
   </header>
 
-  <main class="container main-stack">
+  <!-- Staff Authentication Gate -->
+  <section class="container auth-section" id="staffLoginSection">
+    <div class="panel auth-card">
+      <p class="eyebrow">Authorized Access Required</p>
+      <h2>Sign In to Staff Console</h2>
+      <p class="order-meta">Use your Staff or Admin account to manage orders, inventory, prices, and billing.</p>
+      <form id="staffLoginForm" class="auth-form">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="loginEmail" required placeholder="staff@brewsync.local" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </label>
+        <p class="text-deduct" id="loginError" hidden></p>
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <button type="button" class="btn btn-outline" id="demoStaffLoginBtn">Demo Staff</button>
+          <button type="button" class="btn btn-outline" id="demoAdminLoginBtn">Demo Admin</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="container main-stack" id="staffDashboardMain" hidden>
     <!-- Single-line summary + BrewSync AI Prep Insight -->
     <section class="insight-strip">
       <div class="summary-numbers">
@@ -59,7 +87,6 @@
         </div>
       </div>
 
-      <!-- Daily Sales Detail, Purchases Record & Closing Bill Trigger -->
       <div class="daily-sales-box" id="dailySalesBox">
         <div class="daily-sales-head">
           <div>
@@ -88,43 +115,35 @@
           No sales recorded today yet.
         </div>
 
-        <!-- Record Additional Purchase (subtracted) or Additional Amount (added) -->
         <form class="add-amount-form" id="dailyAdjustmentForm">
           <select id="dailyEntryType" class="type-select" aria-label="Entry type">
             <option value="purchase">− Purchase (Subtract)</option>
             <option value="addition">+ Additional Amt (Add)</option>
           </select>
-          <input
-            type="number"
-            id="dailyAdjAmount"
-            min="1"
-            max="50000"
-            required
-            placeholder="Amount ₹"
-            class="amount-input"
-          />
-          <input
-            type="text"
-            id="dailyAdjNote"
-            maxlength="50"
-            required
-            placeholder="Item / Reason (e.g. Milk & ice, Extra shot)"
-            class="note-input"
-          />
+          <input type="number" id="dailyAdjAmount" min="1" max="50000" required placeholder="Amount ₹" class="amount-input" />
+          <input type="text" id="dailyAdjNote" maxlength="50" required placeholder="Item / Reason (e.g. Milk & ice, Extra shot)" class="note-input" />
           <button type="submit" class="btn btn-primary" id="saveLedgerBtn">Save Entry</button>
         </form>
 
-        <!-- Maintained Record of Additional Purchases & Additions -->
         <div class="ledger-list" id="ledgerList"></div>
       </div>
 
       <div id="ordersList" class="orders-list"></div>
     </section>
 
-    <!-- Menu Management (Edit Existing + Add New Item) -->
+    <!-- Inventory Management & Low-Stock Alerts -->
     <section class="panel">
       <div class="panel-head">
-        <h2>Menu Management</h2>
+        <h2>Inventory &amp; Low-Stock Alerts</h2>
+        <span class="status-tag" id="lowStockBadge">0 Low Stock</span>
+      </div>
+      <div id="inventoryList" class="menu-controls"></div>
+    </section>
+
+    <!-- Menu & Recipe Management -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Menu &amp; Recipe Management</h2>
         <button type="button" class="btn btn-outline" id="toggleNewItemBtn">+ Add New Item</button>
       </div>
 
@@ -165,27 +184,41 @@
       </form>
 
       <div id="menuControls" class="menu-controls"></div>
+      <div class="rag-answer-box" id="recipeViewerBox" hidden></div>
     </section>
 
-    <!-- BrewSync RAG Assistant -->
+    <!-- AI Assistant (RAG + Controlled OpenClaw + Integration Status) -->
     <section class="panel">
       <div class="panel-head">
-        <h2>BrewSync RAG Assistant</h2>
-        <span class="order-meta">Grounded in café recipes, closing SOP &amp; live SQLite sales</span>
+        <h2>BrewSync AI &amp; OpenClaw Assistant</h2>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="tab active" data-ai-mode="rag">RAG Assistant</button>
+          <button type="button" class="tab" data-ai-mode="openclaw">OpenClaw Agent</button>
+        </div>
       </div>
-      <form class="add-amount-form" id="ragForm">
+
+      <div class="rag-quick-prompts" id="integrationsStatusRow"></div>
+
+      <form class="add-amount-form" id="ragForm" style="margin-top:0.75rem;">
         <input
           type="text"
           id="ragQueryInput"
-          maxlength="120"
+          maxlength="140"
           required
-          placeholder="Ask e.g. 'What is today's net sales?' or 'Cranberry Cold Brew recipe'"
+          placeholder="Ask RAG or OpenClaw (e.g. 'Cranberry Cold Brew recipe' or 'change price of Iced Latte to 149')"
           class="note-input"
         />
-        <button type="submit" class="btn btn-primary">Ask AI</button>
+        <button type="submit" class="btn btn-primary" id="aiSubmitBtn">Ask AI</button>
       </form>
+      <div class="rag-quick-prompts" id="ragQuickPrompts">
+        <button type="button" class="rag-chip" data-rag-prompt="What is today's net sales?">Today's net sales</button>
+        <button type="button" class="rag-chip" data-rag-prompt="Cranberry Cold Brew recipe">Cranberry Cold Brew recipe</button>
+        <button type="button" class="rag-chip" data-rag-prompt="Check low stock inventory">Low stock check</button>
+        <button type="button" class="rag-chip" data-rag-prompt="change price of Iced Latte to 149">Test OpenClaw Approval</button>
+      </div>
       <div class="rag-answer-box" id="ragAnswerBox" hidden>
         <p id="ragAnswerText"></p>
+        <div id="openclawApprovalBox" hidden></div>
         <div class="rag-sources" id="ragSources"></div>
       </div>
     </section>
@@ -206,6 +239,7 @@
     </div>
   </div>
 
+  <script src="/socket.io/socket.io.js"></script>
   <script src="/staff/app.js"></script>
 </body>
 </html>

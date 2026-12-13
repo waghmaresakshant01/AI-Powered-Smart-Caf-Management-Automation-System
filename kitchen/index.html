@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrewSync AI — Kitchen Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/staff/styles.css" />
+</head>
+<body>
+  <header class="staff-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">All That's Coffee · Nagpur</p>
+        <h1>BrewSync Kitchen Display</h1>
+      </div>
+      <div class="header-actions">
+        <span class="user-pill" id="kitchenUserPill" hidden></span>
+        <button type="button" class="btn btn-outline" id="kitchenLogoutBtn" hidden>Logout</button>
+        <button type="button" class="btn btn-outline" id="kitchenRefreshBtn">Refresh</button>
+        <a href="/staff" class="btn btn-outline">Staff Console</a>
+        <a href="/customer" class="btn btn-primary">Customer Site</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="container auth-section" id="kitchenLoginSection">
+    <div class="panel auth-card">
+      <p class="eyebrow">Barista Station</p>
+      <h2>Sign In to Kitchen Display</h2>
+      <p class="order-meta">Sign in with your Kitchen or Admin credentials to accept and brew orders.</p>
+      <form id="kitchenLoginForm" class="auth-form">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="kitchenEmail" required placeholder="kitchen@brewsync.local" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="kitchenPassword" required placeholder="••••••••" />
+        </label>
+        <p class="text-deduct" id="kitchenLoginError" hidden></p>
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <button type="button" class="btn btn-outline" id="demoKitchenBtn">Demo Kitchen</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="container main-stack" id="kitchenMain" hidden>
+    <section class="insight-strip">
+      <div class="summary-numbers">
+        <div>
+          <span>Incoming to Kitchen</span>
+          <strong id="kIncomingCount">0</strong>
+        </div>
+        <div>
+          <span>Currently Brewing</span>
+          <strong id="kPreparingCount">0</strong>
+        </div>
+        <div>
+          <span>Marked Ready</span>
+          <strong id="kReadyCount">0</strong>
+        </div>
+      </div>
+      <div class="ai-note">
+        <span class="badge">Live Kitchen Sync</span>
+        <p id="kLowStockBanner">Connected to real-time order queue &amp; recipe inventory deduction.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Kitchen Queue</h2>
+        <span class="order-meta">Orders sent from Staff appear here automatically</span>
+      </div>
+      <div id="kitchenOrdersList" class="orders-list"></div>
+      <div id="kitchenRecipeBox" class="rag-answer-box" hidden></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/kitchen/app.js"></script>
+</body>
+</html>
