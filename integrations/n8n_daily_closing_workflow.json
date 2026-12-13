@@ -1,0 +1,44 @@
+{
+  "name": "BrewSync AI — Daily Closing & Order Alert Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "brewsync-events",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook-trigger",
+      "name": "BrewSync Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst event = body.event || 'unknown';\nconst data = body.data || {};\nif (event === 'daily.closed') {\n  const d = data.daily_sales || {};\n  return [{\n    json: {\n      subject: `BrewSync Closing Bill ${data.bill_no || ''}`,\n      summary: `Date: ${data.date_label} | Orders: ${d.order_count} | Gross: Rs.${d.gross_daily_sales} | Purchases: -Rs.${d.purchases_total} | Net Sales: Rs.${d.net_daily_sales}`\n    }\n  }];\n}\nreturn [{\n  json: {\n    subject: `New Cafe Order #${data.token || ''}`,\n    summary: `${data.customer_name || 'Guest'} (${data.service_type || 'Counter'}) - Total Rs.${data.total_amount || 0}`\n  }\n}];"
+      },
+      "id": "format-summary",
+      "name": "Format Cafe Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "BrewSync Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Cafe Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrewSync AI — Staff Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/staff/styles.css" />
+</head>
+<body>
+  <header class="staff-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">All That's Coffee · Nagpur</p>
+        <h1>BrewSync Staff Console</h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+        <a href="/customer" class="btn btn-primary">Customer Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- Single-line summary + BrewSync AI Prep Insight -->
+    <section class="insight-strip">
+      <div class="summary-numbers">
+        <div>
+          <span>Active Queue</span>
+          <strong id="activeCount">0</strong>
+        </div>
+        <div>
+          <span>Ready for Pickup</span>
+          <strong id="readyCount">0</strong>
+        </div>
+        <div>
+          <span>Net Sales</span>
+          <strong id="salesTotal">₹0</strong>
+        </div>
+      </div>
+      <div class="ai-note">
+        <span class="badge">BrewSync Insight</span>
+        <p id="aiRecommendation">Loading order demand insight...</p>
+      </div>
+    </section>
+
+    <!-- Live Orders Queue + Daily Sales & Purchase Ledger -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Order Queue</h2>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="tab active" data-filter="active">Active</button>
+          <button type="button" class="tab" data-filter="all">All Orders</button>
+        </div>
+      </div>
+
+      <!-- Daily Sales Detail, Purchases Record & Closing Bill Trigger -->
+      <div class="daily-sales-box" id="dailySalesBox">
+        <div class="daily-sales-head">
+          <div>
+            <span class="eyebrow">Daily Sales &amp; Purchase Ledger</span>
+            <strong class="daily-date" id="dailyDateLabel">Today</strong>
+          </div>
+          <div class="daily-head-actions">
+            <div class="daily-total-pill">
+              <span>Net Sales</span>
+              <strong id="dailyTotalSales">₹0</strong>
+            </div>
+            <button type="button" class="btn btn-primary" id="closeDayBillBtn">
+              Close Day &amp; Generate Bill
+            </button>
+          </div>
+        </div>
+
+        <div class="daily-metrics">
+          <div><span>Orders / Cups</span><strong id="dailyOrdersCups">0 / 0</strong></div>
+          <div><span>Menu Sales</span><strong id="dailyMenuSales">₹0</strong></div>
+          <div><span>+ Additional Amt</span><strong id="dailyAdditionalSales">₹0</strong></div>
+          <div><span>− Purchases</span><strong id="dailyPurchasesTotal" class="text-deduct">₹0</strong></div>
+        </div>
+
+        <div class="daily-breakdown" id="dailyBreakdown">
+          No sales recorded today yet.
+        </div>
+
+        <!-- Record Additional Purchase (subtracted) or Additional Amount (added) -->
+        <form class="add-amount-form" id="dailyAdjustmentForm">
+          <select id="dailyEntryType" class="type-select" aria-label="Entry type">
+            <option value="purchase">− Purchase (Subtract)</option>
+            <option value="addition">+ Additional Amt (Add)</option>
+          </select>
+          <input
+            type="number"
+            id="dailyAdjAmount"
+            min="1"
+            max="50000"
+            required
+            placeholder="Amount ₹"
+            class="amount-input"
+          />
+          <input
+            type="text"
+            id="dailyAdjNote"
+            maxlength="50"
+            required
+            placeholder="Item / Reason (e.g. Milk & ice, Extra shot)"
+            class="note-input"
+          />
+          <button type="submit" class="btn btn-primary" id="saveLedgerBtn">Save Entry</button>
+        </form>
+
+        <!-- Maintained Record of Additional Purchases & Additions -->
+        <div class="ledger-list" id="ledgerList"></div>
+      </div>
+
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <!-- Menu Management (Edit Existing + Add New Item) -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Menu Management</h2>
+        <button type="button" class="btn btn-outline" id="toggleNewItemBtn">+ Add New Item</button>
+      </div>
+
+      <form class="new-menu-form" id="newMenuForm" hidden>
+        <div class="new-menu-grid">
+          <label class="field">
+            <span>Item Name</span>
+            <input type="text" id="newItemName" required maxlength="50" placeholder="e.g. Caramel Cold Brew" />
+          </label>
+          <label class="field">
+            <span>Price (₹)</span>
+            <input type="number" id="newItemPrice" required min="20" max="2000" placeholder="169" />
+          </label>
+          <label class="field">
+            <span>Prep Time (min)</span>
+            <input type="number" id="newItemPrep" required min="1" max="30" value="4" />
+          </label>
+          <label class="field">
+            <span>Cup Visual</span>
+            <select id="newItemImage">
+              <option value="/images/iced-latte.jpg">Classic Iced Latte Visual</option>
+              <option value="/images/cranberry-cold-brew.jpg">Cold Brew Visual</option>
+              <option value="/images/hazelnut-latte.jpg">Hazelnut Swirl Visual</option>
+              <option value="/images/vietnamese-iced-latte.jpg">Layered Brew Visual</option>
+              <option value="/images/cookie-frappe.jpg">Frappe Cup Visual</option>
+              <option value="/images/iced-americano.jpg">Iced Americano Visual</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Short Description</span>
+          <input type="text" id="newItemNote" maxlength="120" placeholder="Smooth slow-steeped cold brew finished with caramel cream." />
+        </label>
+        <div class="new-menu-actions">
+          <button type="submit" class="btn btn-primary">Publish to Menu</button>
+          <button type="button" class="btn btn-outline" id="cancelNewItemBtn">Cancel</button>
+        </div>
+      </form>
+
+      <div id="menuControls" class="menu-controls"></div>
+    </section>
+
+    <!-- BrewSync RAG Assistant -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>BrewSync RAG Assistant</h2>
+        <span class="order-meta">Grounded in café recipes, closing SOP &amp; live SQLite sales</span>
+      </div>
+      <form class="add-amount-form" id="ragForm">
+        <input
+          type="text"
+          id="ragQueryInput"
+          maxlength="120"
+          required
+          placeholder="Ask e.g. 'What is today's net sales?' or 'Cranberry Cold Brew recipe'"
+          class="note-input"
+        />
+        <button type="submit" class="btn btn-primary">Ask AI</button>
+      </form>
+      <div class="rag-answer-box" id="ragAnswerBox" hidden>
+        <p id="ragAnswerText"></p>
+        <div class="rag-sources" id="ragSources"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Script-Style Closing Bill Modal -->
+  <div class="modal-backdrop" id="billBackdrop" hidden></div>
+  <div class="bill-modal" id="billModal" role="dialog" aria-modal="true" aria-labelledby="billModalTitle" hidden>
+    <div class="bill-modal-head no-print">
+      <h3 id="billModalTitle">Day Closing Bill</h3>
+      <button type="button" class="icon-close" id="closeBillModalBtn" aria-label="Close bill">✕</button>
+    </div>
+    <pre class="receipt-script" id="receiptScript"></pre>
+    <div class="bill-modal-actions no-print">
+      <button type="button" class="btn btn-outline" id="closeBillBtnFooter">Close</button>
+      <button type="button" class="btn btn-outline" id="copyBillBtn">Copy Script</button>
+      <button type="button" class="btn btn-primary" id="printBillBtn">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <script src="/staff/app.js"></script>
+</body>
+</html>

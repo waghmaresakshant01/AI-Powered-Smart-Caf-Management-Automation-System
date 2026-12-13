@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrewSync AI — All That's Coffee, Nagpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/customer/styles.css" />
+</head>
+<body>
+  <!-- 1. Floating Pill Navigation -->
+  <header class="site-header">
+    <div class="nav-pill">
+      <a href="#home" class="brand" aria-label="BrewSync AI Home">
+        <span class="brand-mark" aria-hidden="true">ATC</span>
+        <span class="brand-text">
+          <strong>All That's Coffee</strong>
+          <small>BrewSync AI · Nagpur</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <button type="button" class="btn btn-primary nav-order-btn" id="openOrderBtn">
+          Order Now
+          <span class="cart-badge" id="navCartCount" hidden>0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2 & 3. Modern Floating Hero -->
+    <section id="home" class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Floating roasted coffee beans -->
+      <div class="floating-beans" aria-hidden="true">
+        <span class="bean-3d bean-tl" data-depth="18"></span>
+        <span class="bean-3d bean-ml blur-soft" data-depth="10"></span>
+        <span class="bean-3d bean-bl" data-depth="24"></span>
+        <span class="bean-3d bean-tr" data-depth="14"></span>
+        <span class="bean-3d bean-mr" data-depth="22"></span>
+        <span class="bean-3d bean-br blur-soft" data-depth="12"></span>
+      </div>
+
+      <div class="container hero-stage">
+        <div class="hero-kicker">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>All That's Coffee · Civil Lines, Nagpur</span>
+        </div>
+
+        <!-- Giant Two-Tone Condensed Wordmark Behind Cup -->
+        <div class="hero-wordmark" aria-hidden="true">
+          <span class="word-primary">BREW</span><span class="word-secondary">SYNC</span>
+        </div>
+
+        <div class="hero-subline">
+          <h1>Your Coffee. <em>Your Moment.</em></h1>
+        </div>
+
+        <!-- Central Floating Coffee Cup + Ground Shadow + Pour Animation -->
+        <div class="hero-cup-stage" data-depth="8">
+          <svg class="pour-svg" viewBox="0 0 180 96" aria-hidden="true">
+            <path
+              class="pour-stream"
+              d="M92 4 C92 32, 91 60, 92 90"
+              fill="none"
+              stroke="#4A3027"
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+            <path
+              class="pour-highlight"
+              d="M90 8 C90 34, 90 62, 90 86"
+              fill="none"
+              stroke="#C5A77B"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path class="aroma-wisp wisp-1" d="M52 80 Q44 60 54 44" fill="none" stroke="#69764D" stroke-width="1.8" stroke-linecap="round" />
+            <path class="aroma-wisp wisp-2" d="M132 78 Q140 58 130 42" fill="none" stroke="#69764D" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+
+          <img
+            src="/images/hero-cup.jpg"
+            alt="Signature All That's Coffee Cold Brew Latte"
+            class="hero-cup-cutout"
+          />
+          <div class="cup-shadow" aria-hidden="true"></div>
+
+          <div class="hero-cup-cta">
+            <button type="button" class="btn btn-primary btn-lg" id="heroOrderBtn">Order Now</button>
+            <a href="#menu" class="btn btn-outline btn-lg">Explore Menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Six-Product Menu -->
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Signature Selection</p>
+          <h2>The Six-Cup Menu</h2>
+          <p class="section-sub">Small-batch cold brews and signature lattes, freshly crafted to order.</p>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite">
+          <!-- Populated cleanly from /api/menu -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Short About Us Section -->
+    <section id="about" class="about-section">
+      <div class="container about-box reveal">
+        <div class="about-content">
+          <p class="eyebrow">About Us</p>
+          <h2>Rooted in Nagpur.<br />Powered by BrewSync.</h2>
+          <p>
+            Inspired by <strong>All That's Coffee, Nagpur</strong>, BrewSync AI pairs honest, slow-steeped craft with effortless counter ordering. Build your cup in seconds, watch preparation live, and pick up at peak chill.
+          </p>
+        </div>
+        <div class="about-meta">
+          <div class="meta-row">
+            <span>Roast Profile</span>
+            <strong>100% Arabica Medium-Dark</strong>
+          </div>
+          <div class="meta-row">
+            <span>Average Prep</span>
+            <strong>3 – 5 Minutes</strong>
+          </div>
+          <div class="meta-row">
+            <span>Brew Bar</span>
+            <strong>Civil Lines, Nagpur</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Simple Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>All That's Coffee × BrewSync AI</strong>
+        <p>Open Daily · 9:00 AM – 11:00 PM · Nagpur</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="/staff">Staff Console</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Compact Floating Order Bar -->
+  <div class="floating-cart" id="floatingCart" hidden>
+    <div class="floating-cart-info">
+      <span id="floatingCount">0 items</span>
+      <strong id="floatingTotal">₹0</strong>
+    </div>
+    <button type="button" class="btn btn-primary" id="floatingOrderBtn">Review Order</button>
+  </div>
+
+  <!-- Slide-over Order Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="order-drawer" id="orderDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <h3 id="drawerTitle">Your Order</h3>
+      <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Close order drawer">✕</button>
+    </div>
+
+    <div class="drawer-body" id="drawerCartView">
+      <div id="cartItemsList" class="cart-list"></div>
+
+      <form id="checkoutForm" class="checkout-form" hidden>
+        <label class="field">
+          <span>Your Name</span>
+          <input type="text" id="customerName" required placeholder="e.g. Aarav" maxlength="40" />
+        </label>
+
+        <label class="field">
+          <span>Pickup / Table</span>
+          <select id="serviceType">
+            <option value="Counter Pickup">Counter Pickup</option>
+            <option value="Table 1">Dine-in · Table 1</option>
+            <option value="Table 2">Dine-in · Table 2</option>
+            <option value="Table 3">Dine-in · Table 3</option>
+            <option value="Table 4">Dine-in · Table 4</option>
+          </select>
+        </label>
+
+        <div class="summary-line">
+          <span>Total Payable</span>
+          <strong id="drawerTotal">₹0</strong>
+        </div>
+
+        <p class="form-error" id="formError" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="placeOrderBtn">
+          Place Order
+        </button>
+      </form>
+    </div>
+
+    <!-- Live Order Confirmation & Step Tracker -->
+    <div class="drawer-body" id="drawerStatusView" hidden>
+      <div class="ticket-card">
+        <p class="eyebrow">Order Confirmed</p>
+        <h4 class="ticket-token" id="ticketToken">#BS-101</h4>
+        <p class="ticket-meta" id="ticketMeta"></p>
+
+        <div class="step-track" id="ticketStepTrack" aria-label="Order progress">
+          <span data-step="Pending">Received</span>
+          <span data-step="Preparing">Brewing</span>
+          <span data-step="Ready">Ready</span>
+        </div>
+
+        <div class="status-pill" id="ticketStatus">Pending</div>
+        <p class="ticket-eta" id="ticketEta"></p>
+
+        <ul class="ticket-items" id="ticketItems"></ul>
+
+        <button type="button" class="btn btn-outline btn-full" id="newOrderBtn">
+          Order Another Cup
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="/customer/app.js"></script>
+</body>
+</html>

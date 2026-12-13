@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kb-cranberry-cold-brew",
+    "category": "Menu & Recipe",
+    "title": "Cranberry Cold Brew (Rs. 169)",
+    "content": "18-hour slow-steeped 100% Arabica cold brew layered over tart cranberry reduction and crystal ice. Prep time is approximately 3 minutes. Refreshing fruity acidity with zero milk."
+  },
+  {
+    "id": "kb-hazelnut-latte",
+    "category": "Menu & Recipe",
+    "title": "Hazelnut Latte (Rs. 159)",
+    "content": "Double shot of medium-dark Arabica espresso swirled with chilled milk, ice, and roasted hazelnut syrup. Prep time is 4 minutes. Customer favorite for nutty sweetness."
+  },
+  {
+    "id": "kb-iced-latte",
+    "category": "Menu & Recipe",
+    "title": "Iced Latte (Rs. 139)",
+    "content": "Smooth double espresso poured over crystal ice cubes and velvety chilled milk. Unsweetened by default, prep time 3 minutes."
+  },
+  {
+    "id": "kb-vietnamese-iced-latte",
+    "category": "Menu & Recipe",
+    "title": "Vietnamese Iced Latte (Rs. 159)",
+    "content": "Bold dark-roast brew layered over thick sweetened condensed milk and ice. Rich, dessert-like coffee flavor. Prep time 4 minutes."
+  },
+  {
+    "id": "kb-cookie-frappe",
+    "category": "Menu & Recipe",
+    "title": "Cookie Frappe (Rs. 179)",
+    "content": "Blended iced espresso cream topped with whipped cream, crushed dark cocoa cookies, and chocolate drizzle. Prep time 5 minutes."
+  },
+  {
+    "id": "kb-iced-americano",
+    "category": "Menu & Recipe",
+    "title": "Iced Americano (Rs. 129)",
+    "content": "Crisp double espresso pulled fresh over chilled water and crystal ice. Zero sugar, zero dairy, fastest 2-minute prep time."
+  },
+  {
+    "id": "kb-closing-sop",
+    "category": "Staff Operations",
+    "title": "End-of-Day Closing & Purchases SOP",
+    "content": "Staff record supply purchases (milk, ice, berries, cups) in the Daily Sales & Purchase Ledger using the Subtract Purchase option. At closing time, click Close Day & Generate Bill to compute Net Closing Sales = (Menu Sales + Additional Amounts) - Total Purchases."
+  },
+  {
+    "id": "kb-location-hours",
+    "category": "Cafe Info",
+    "title": "All That's Coffee x BrewSync AI Location & Hours",
+    "content": "Located at Civil Lines, Nagpur. Open daily from 9:00 AM to 11:00 PM. Supports Counter Pickup and Dine-in Tables 1 to 4 with live order token tracking."
+  }
+]
