@@ -1,0 +1,10 @@
+node_modules/
+.git/
+data/mongo/
+data/brewsync.db
+data/*.db-journal
+tests/
+__pycache__/
+*.py
+*.pyc
+.env

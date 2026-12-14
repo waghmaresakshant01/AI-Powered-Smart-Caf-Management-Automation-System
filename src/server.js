@@ -11,6 +11,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const bcrypt = require("bcryptjs");
+const mongoose = require("mongoose");
 const { Server: SocketIOServer } = require("socket.io");
 
 const { connectDatabase } = require("./config/db");
@@ -44,6 +45,21 @@ const { askOpenClaw, resolveApproval, listPendingApprovals } = require("./servic
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 
+let readyPromise = null;
+async function ensureReady() {
+  if (mongoose.connection.readyState === 1 && readyPromise) {
+    return readyPromise;
+  }
+  readyPromise = (async () => {
+    await connectDatabase();
+    await ensureSeedData();
+  })().catch((err) => {
+    readyPromise = null;
+    throw err;
+  });
+  return readyPromise;
+}
+
 function createApp(ioRef = null) {
   const app = express();
   const emit = (event, payload) => {
@@ -76,8 +92,27 @@ function createApp(ioRef = null) {
     res.redirect("/customer");
   });
 
-  app.get("/api/health", (_req, res) => {
-    res.json({ status: "ok", database: "mongodb", service: "brewsync-ai" });
+  app.get("/api/health", async (_req, res) => {
+    try {
+      await ensureReady();
+      res.json({
+        status: "ok",
+        database: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+        service: "brewsync-ai",
+      });
+    } catch (err) {
+      res.status(503).json({ status: "error", database: "disconnected", error: err.message });
+    }
+  });
+
+  // Ensure MongoDB connection & seed data on serverless cold starts
+  app.use("/api", async (_req, _res, next) => {
+    try {
+      await ensureReady();
+      next();
+    } catch (err) {
+      next(err);
+    }
   });
 
   // --- AUTHENTICATION & RBAC ---
@@ -841,4 +876,9 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createApp, createHttpAndSocketServer, startServer };
+const app = createApp();
+app.createApp = createApp;
+app.createHttpAndSocketServer = createHttpAndSocketServer;
+app.startServer = startServer;
+
+module.exports = app;

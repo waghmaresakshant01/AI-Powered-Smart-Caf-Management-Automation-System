@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "src/server.js": {
+      "includeFiles": "{customer,staff,kitchen,public,data}/**"
+    }
+  }
+}

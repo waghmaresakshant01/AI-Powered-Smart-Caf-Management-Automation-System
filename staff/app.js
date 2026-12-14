@@ -727,4 +727,4 @@ if (staffState.token) {
 }
 setInterval(() => {
   if (staffState.token) loadData();
-}, 10000);
+}, 5000);

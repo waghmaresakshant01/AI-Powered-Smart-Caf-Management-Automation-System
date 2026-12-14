@@ -210,4 +210,4 @@ updateKitchenAuthUI();
 if (kitchenState.token) loadKitchenOrders();
 setInterval(() => {
   if (kitchenState.token) loadKitchenOrders();
-}, 10000);
+}, 5000);
