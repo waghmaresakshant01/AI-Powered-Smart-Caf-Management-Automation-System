@@ -323,36 +323,8 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 0.5rem;
+  margin-top: 1.35rem;
   transition: transform 0.25s ease-out;
-}
-
-.pour-svg {
-  width: 170px;
-  height: 78px;
-  margin-bottom: -34px;
-  position: relative;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.pour-stream {
-  stroke-dasharray: 26 10;
-  animation: pourFlow 1.4s linear infinite;
-}
-
-.pour-highlight {
-  stroke-dasharray: 18 14;
-  animation: pourFlow 1.4s linear infinite;
-}
-
-.aroma-wisp {
-  opacity: 0;
-  animation: steamRise 3.2s ease-in-out infinite;
-}
-
-.wisp-2 {
-  animation-delay: 1.4s;
 }
 
 .hero-cup-cutout {
@@ -361,6 +333,8 @@ a {
   display: block;
   mix-blend-mode: multiply;
   filter: contrast(1.04);
+  -webkit-mask-image: radial-gradient(ellipse 68% 76% at 50% 54%, #000 54%, transparent 86%);
+  mask-image: radial-gradient(ellipse 68% 76% at 50% 54%, #000 54%, transparent 86%);
   animation: cupFloat 4.8s ease-in-out infinite;
   pointer-events: none;
 }
